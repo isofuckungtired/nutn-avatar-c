@@ -1,0 +1,12 @@
+{
+  "name": "nutn-avatar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "for f in *.js api/*.js; do node --check $f || exit 1; done",
+    "format": "npx prettier@3 --write \"*.{js,html}\" \"api/*.js\""
+  },
+  "dependencies": {
+    "@vercel/blob": "^2"
+  }
+}

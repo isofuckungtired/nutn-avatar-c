@@ -1,0 +1,18 @@
+<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><title>南大分身</title>
+<link href='https://fonts.googleapis.com/css2?family=Huninn&display=swap' rel='stylesheet'>
+<style>
+:root{--ink:#2b2350;--paper:#fffdf7}@media(prefers-color-scheme:dark){:root{--ink:#f1edff;--paper:#241d45;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#8fd3ff;color:var(--ink);font-family:Huninn,'PingFang TC',sans-serif}
+video,canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}canvas{touch-action:none}video{z-index:-1}
+.p{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 20px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:14px;max-height:62%;overflow:auto}
+#start{bottom:24%;text-align:center}h1{margin:4px;font-size:44px;color:#ff5a4e}
+button,input{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:9px 12px;background:var(--paper)}
+.m{background:#ff5a4e;color:#fff}.on{background:#4fbf8b;color:#14102b}.r{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;justify-content:center}
+.sw{width:34px;height:34px;border-radius:50%}.sw.on{outline:3px solid #4fbf8b;outline-offset:2px}input{flex:1;min-width:0}[hidden]{display:none!important}small{display:block;opacity:.8}
+</style></head><body>
+<video id='cam' playsinline muted hidden></video>
+<div id='start' class='p'><h1>南大分身</h1><p>把你的分身和一句話留在校園。</p><div class='r'><button class='m' id='goAR'>開啟相機 AR</button><button id='goV'>逛虛擬校園</button></div><small>進入即表示同意：暱稱、留言與大略位置會公開；請勿張貼個資或不當內容，不當內容可被檢舉並移除。</small></div>
+<div id='hud' class='p' hidden><div id='status'></div><div class='r'><button class='m' id='make'>捏我的分身</button><button id='top'>俯瞰</button><button id='shot'>拍照</button></div></div>
+<div id='editor' class='p' hidden><div class='r' id='hair'></div><div class='r' id='hc'></div><div class='r' id='cloth'></div><div class='r' id='acc'></div><div class='r'><input id='nick' maxlength='8' placeholder='暱稱'></div><div class='r'><input id='msg' maxlength='18' placeholder='想留什麼話？'></div><small>暱稱、留言和放置位置會公開，請勿填個資。</small><div class='r'><button class='m' id='place'>放在這裡</button><button id='cancel'>取消</button></div></div>
+<div id='card' class='p' hidden><div id='who'></div><div id='replies'></div><div class='r'><input id='reply' maxlength='30' placeholder='回覆（公開）'><button class='m' id='send'>送出</button></div><div class='r'><button id='like'></button><button id='report'></button><button id='close'>關閉</button></div><small id='note'></small></div>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script><script src='/app.js'></script></body></html>

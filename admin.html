@@ -1,0 +1,21 @@
+<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>管理後台</title>
+<style>body{font:16px system-ui,sans-serif;max-width:640px;margin:16px auto;padding:0 12px}input,button{font:inherit;padding:8px 10px;margin:2px}.c{border:2px solid #2b2350;border-radius:12px;padding:10px;margin:10px 0}.c.h{background:#ffe3df}.r{margin-left:14px;font-size:14px}</style></head><body>
+<h1>南大分身 管理後台</h1><div><input id='k' type='password' placeholder='管理者金鑰'><button id='go'>載入</button></div><div id='o'></div>
+<script>
+const o=document.getElementById('o'),k=document.getElementById('k');try{k.value=sessionStorage.k||''}catch(e){}
+const H=()=>({'x-admin-key':k.value,'content-type':'application/json'});
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function sure(t,f){const b=el('button',t);let a=0;b.onclick=()=>{if(a)return f();a=1;b.textContent='再按一次確認';setTimeout(()=>{a=0;b.textContent=t},3000)};return b}
+async function load(){const r=await fetch('/api/wall?admin=1',{headers:H(),cache:'no-store'});if(!r.ok){o.textContent='金鑰錯誤或讀取失敗';return}try{sessionStorage.k=k.value}catch(e){}render(await r.json())}
+async function act(b){const r=await fetch('/api/wall',{method:'POST',headers:H(),body:JSON.stringify({type:'admin',...b})});r.ok?render(await r.json()):o.textContent='操作失敗'}
+function render(d){
+ const n=p=>(d.reports[p.id]||[]).length;
+ o.replaceChildren(el('p','共 '+d.people.length+' 個分身；被檢舉 3 次會自動隱藏。'),...d.people.slice().sort((a,b)=>n(b)-n(a)).map(p=>{
+  const c=el('div','',n(p)>=3?'c h':'c');
+  c.append(el('b',p.name+'：'+p.msg),el('div','檢舉 '+n(p)+' 次'+(n(p)>=3?'（已自動隱藏）':'')+'，讚 '+(d.likes[p.id]||[]).length));
+  (d.replies[p.id]||[]).forEach((t,i)=>{const r=el('div','','r');r.append('↳ '+t+' ',sure('刪除',()=>act({op:'delReply',id:p.id,i})));c.append(r)});
+  c.append(sure('刪除分身',()=>act({op:'delPerson',id:p.id})));
+  if(n(p)){const b=el('button','駁回檢舉');b.onclick=()=>act({op:'dismiss',id:p.id});c.append(b)}
+  return c}))}
+document.getElementById('go').onclick=load;if(k.value)load();
+</script></body></html>
